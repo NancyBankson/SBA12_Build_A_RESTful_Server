@@ -1,0 +1,39 @@
+const apiClient = require('../apiClient');
+const MY_KEY = process.env.MY_KEY;
+
+async function searchMovies(req, res) {
+  try {
+    // == With a created axios client ==
+    const response = await apiClient.get(`/?i=${title}&apikey=${MY_KEY}`);
+    res.json(response.data);
+  } catch (error) {
+    if (error.response) {
+      console.error("API Error:", error.response.status, error.response.data);
+      res.status(error.response.status).json({ message: "An API error has occurred." });
+    } else {
+      console.error("Network Error:", error.message);
+      res.status(502).json({ message: "A Network error has occurred." });
+    }
+  }
+}
+
+async function getMovieById(req, res) {
+  try {
+    // == With a created axios client ==
+    const response = await apiClient.get(`/?s=${movieId}&apikey=${MY_KEY}`);
+    res.json(response.data);
+  } catch (error) {
+    if (error.response) {
+      console.error("API Error:", error.response.status, error.response.data);
+      res.status(error.response.status).json({ message: "An API error has occurred." });
+    } else {
+      console.error("Network Error:", error.message);
+      res.status(502).json({ message: "A Network error has occurred." });
+    }
+  }
+}
+
+module.exports = {
+  searchMovies,
+  getMovieById
+};
