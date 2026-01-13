@@ -7,13 +7,12 @@ const movieRouter = require('./routes/movieRoutes');
 app.use(express.json());
 app.use(express.urlencoded());
 
-app.use('/api/search', movieRouter);
-app.use('/api/movies/:id', movieRouter);
+app.use('/api', movieRouter);
 
 app.get('/', (req, res) => {
   res.send("<h1>Welcome to my API!</h1>");
 });
 
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+    console.log(`Server is running on http://localhost:${PORT}`);
 });

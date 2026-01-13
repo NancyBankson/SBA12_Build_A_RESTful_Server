@@ -4,7 +4,8 @@ const MY_KEY = process.env.MY_KEY;
 async function searchMovies(req, res) {
   try {
     // == With a created axios client ==
-    const response = await apiClient.get(`/?i=${title}&apikey=${MY_KEY}`);
+    const { title } = req.query;
+    const response = await apiClient.get(`/?s=${title}&apikey=${MY_KEY}`);
     res.json(response.data);
   } catch (error) {
     if (error.response) {
@@ -20,7 +21,8 @@ async function searchMovies(req, res) {
 async function getMovieById(req, res) {
   try {
     // == With a created axios client ==
-    const response = await apiClient.get(`/?s=${movieId}&apikey=${MY_KEY}`);
+    const movieId = req.params.id;
+    const response = await apiClient.get(`/?i=${movieId}&apikey=${MY_KEY}`);
     res.json(response.data);
   } catch (error) {
     if (error.response) {
