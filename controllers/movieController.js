@@ -5,8 +5,12 @@ async function searchMovies(req, res) {
   try {
     // == With a created axios client ==
     const { title } = req.query;
-    const response = await apiClient.get(`/?s=${title}&apikey=${MY_KEY}`);
+    if (!title) {
+      res.status(400).json({ message: "Title query parameter is required" });
+    } else {
+      const response = await apiClient.get(`/?s=${title}&apikey=${MY_KEY}`);
     res.json(response.data);
+    }    
   } catch (error) {
     if (error.response) {
       console.error("API Error:", error.response.status, error.response.data);
